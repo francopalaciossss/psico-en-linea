@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Psico En Línea - Terapia psicológica online</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/favicon.svg') }}">
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css')}}">
+
+    <meta name="description" content="Terapia psicológica online con profesionales matriculados de Argentina. Reservá tu primera sesión online desde donde estés.">
+    <meta property="og:title" content="Psico En Línea - Terapia psicológica online">
+    <meta property="og:description" content="Terapia psicológica online con profesionales matriculados de Argentina. Reservá tu primera sesión online desde donde estés.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_AR">
+    <meta name="theme-color" content="#F3FAFB">
+
+</head>
+
+<body class="bg-mist font-sans text-ink antialiased">
+
+
+
+
+    <header class="sticky top-0 z-40 w-full bg-mist transition-[background-color,box-shadow] duration-200">
+
+        <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 md:px-8">
+            <a href="#inicio" aria-label="Psico En Línea, inicio"
+                class="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-sea-500">
+                <span class="flex items-center gap-2.5">
+                    <svg viewBox="0 0 48 48" class="h-12 w-12 shrink-0" aria-hidden="true">
+                        <path
+                            d="M24 43C24 43 3.5 30.5 3.5 16.2C3.5 9.1 8.7 4 15.3 4C19.2 4 22.3 6 24 9.2C25.7 6 28.8 4 32.7 4C39.3 4 44.5 9.1 44.5 16.2C44.5 30.5 24 43 24 43Z"
+                            fill="#1B3F55" />
+                        <text x="15.5" y="35" text-anchor="middle" font-size="33"
+                            font-family="'Times New Roman', Times, Georgia, serif" fill="#BDE6FA">
+                            Ψ
+                        </text>
+                    </svg>
+                    <span class="flex flex-col leading-none">
+                        <span class="text-[22px] font-bold tracking-tight text-[#1B3F55]">Psico
+                        </span>
+
+                        <span class="mt-1 text-[15px] font-medium tracking-wide text-sea-700">
+                            En Línea
+                        </span>
+                    </span>
+                </span>
+            </a>
+
+            <nav aria-label="Principal" class="hidden items-center gap-8 md:flex">
+                {% for link in nav_links %}
+                <a href="{{link.href}}"
+                    class="whitespace-nowrap text-[15px] font-medium text-ink-soft transition-colors duration-150 hover:text-sea-700 focus:outline-none focus-visible:text-sea-700">{{link.label}}</a>
+
+                {%endfor %}
+
+
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <a href="#reservar"
+                    class="hidden whitespace-nowrap rounded-full bg-sea-600 px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-sea-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sea-400 focus-visible:ring-offset-2 sm:inline-flex">
+                    Reservar sesión
+                </a>
+
+                <button type="button" id="menu-btn" aria-expanded="false" aria-controls="mobile-nav"
+                    aria-label="Abrir menú"
+                    class="inline-flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-sea-100 md:hidden">
+                    <svg id="icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="4" x2="20" y1="12" y2="12" />
+                        <line x1="4" x2="20" y1="6" y2="6" />
+                        <line x1="4" x2="20" y1="18" y2="18" />
+                    </svg>
+                    <svg id="icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 6 6 18" />
+                        <path d="m6 6 12 12" />
+                    </svg>
+                </button>
+
+            </div>
+
+        </div>
+        <nav id="mobile-nav" aria-label="Móvil" class="hidden border-t border-sea-100 bg-mist px-5 pb-6 pt-2 md:hidden">
+
+            {% for link in nav_links %}
+            <a href="{{link.href}}" class="block border-b border-sea-100 py-3.5 text-base font-medium text-ink">
+                {{link.label}}</a>
+            {% endfor %}
+            <a href="#reservar"
+                class="mt-5 flex w-full justify-center rounded-full bg-sea-600 px-5 py-3 text-sm font-semibold text-white">Reservar
+                sesión</a>
+
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio" class="relative w-full overflow-hidden bg-mist">
+            <div
+                class="mx-auto grid max-w-7xl items-center gap-12 px-5 pb-20 pt-10 md:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 lg:pb-28 lg:pt-16">
+                <div>
+
+                    <p class="mb-6 text-sm font-semibold text-sea-700">Psicólogos/as de Argentina · Atención online en
+                        todo
+                        el mundo</p>
+                    <h1
+                        class="font-display text-[3.25rem] leading-[0.98] tracking-tight text-ink sm:text-7xl lg:text-[5.5rem]">
+                        Hablar ayuda.
+                        <br>
+                        <span class="italic text-sea-600">Empezá hoy,</span> desde donde estés.
+                    </h1>
+                    <p class="mt-7 max-w-xl text-lg leading-relaxed text-ink-soft">
+                        Terapia por videollamada con profesionales matriculados que entienden tu idioma, tu cultura y
+                        tus
+                        tiempos.
+                        Sin traslados, sin listas de espera.
+                    </p>
+
+                    <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
+                        <a href="#reservar"
+                            class="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-sea-600 px-7 py-4 text-base font-semibold text-white transition-colors duration-150 hover:bg-sea-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-sea-400 focus-visible:ring-offset-2">
+                            Reservar primera sesión
+                            <svg class="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="m12 5 7 7-7 7" />
+                            </svg>
+                        </a>
+                        <a href="#proceso"
+                            class="inline-flex items-center justify-center whitespace-nowrap rounded-full px-7 py-4 text-base font-semibold text-ink transition-colors duration-150 hover:bg-sea-100">
+                            Cómo funciona
+                        </a>
+                    </div>
+                </div>
+                <div class="overflow-hidden rounded-[2.5rem] bg-sea-100">
+                    <img src="{{url_for('static', filename='img/hero.jpg') }}"
+                        alt="Mujer en su casa realizando una sesión de terapia por videollamada"
+                        class="aspect-[4/5] h-full w-full object-cover object-center" />
+                </div>
+            </div>
+
+        </section>
+
+        <section id="nosotros" class="w-full bg-white py-24 lg:py-32">
+            <div class="mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-2 lg:items-center lg:gap-20">
+                <div class="order-1 lg:order-2 ">
+                    <h2 class="font-display text-5xl leading-[1.02] tracking-tight text-ink md:text-6xl">
+                        Un equipo diverso,
+                        <span class="italic text-sea-600">una misma forma</span> de cuidar.
+                    </h2>
+                    <p class="mt-6 max-w-lg text-lg leading-relaxed text-ink-soft">
+                        Somos un equipo integral de psicólogos/as en Argentina que atiende online a personas de todo el
+                        mundo.
+                        Creemos que la distancia no debería ser un obstáculo para sentirse mejor.
+                    </p>
+                    <ul class="mt-10 divide-y divide-sea-100 border-y border-sea-100">
+                        {%for point in about_points %}
+                        <li class="grid gap-1 py-5 sm:grid-cols-[200px_1fr] sm:gap-6">
+                            <h3 class="font-semibold text-ink">{{point.title}}</h3>
+                            <p class="text-ink-soft">{{point.text}}</p>
+
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="order-2 lg:order-1">
+                    <img src="{{url_for('static', filename='img/about.jpg') }}"
+                        alt="Psicóloga atendiendo una sesión online desde su consultorio"
+                        class="aspect-[4/3] w-full rounded-[2rem] object-cover" />
+                </div>
+            </div>
+
+        </section>
+
+        <section id="servicios" class="w-full bg-mist py-24 lg:py-32">
+            <div class="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+                <div class="lg:sticky lg:top-28 lg:self-start">
+                    <h2 class="font-display text-5xl leading-[1.02] tracking-tight text-ink md:text-6xl">
+                        ¿En qué te <span class="italic text-sea-600">podemos acompañar?</span>
+                    </h2>
+                    <p class="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
+                        Si no sabés por dónde empezar, no te preocupes: en la primera entrevista definimos juntos el
+                        mejor camino.
+                    </p>
+                </div>
+
+                <ul class="border-t border-sea-200">
+                    {%for service in services%}
+                    <li>
+                        <a href="#reservar"
+                            class="group grid grid-cols-[1fr_auto] items-start gap-6 border-b border-sea-200 py-7 transition-colors duration-150 focus:outline-none focus-visible:bg-sea-50 md:px-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+                                    <h3
+                                        class="font-display text-3xl text-ink transition-colors duration-150 group-hover:text-sea-700 md:text-4xl">
+                                        {{service.title}}
+                                    </h3>
+                                    <span
+                                        class="whitespace-nowrap rounded-full bg-sea-100 px-3 py-1 text-xs font-semibold text-sea-800">
+                                        {{service.tag}}
+                                    </span>
+                                </div>
+                                <p class="mt-2 max-w-lg text-ink-soft">{{service.text}}</p>
+                            </div>
+                            <span
+                                class="mt-2 flex h-11 w-11 items-center justify-center rounded-full border border-sea-200 text-sea-700 transition-[background-color,color,transform] duration-150 group-hover:rotate-45 group-hover:bg-sea-600 group-hover:text-white">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M7 7h10v10" />
+                                    <path d="M7 17 17 7" />
+                                </svg>
+                            </span>
+                        </a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </section>
+
+        <section id="proceso" class="w-full bg-sea-900 py-24 text-white lg:py-32">
+            <div class="mx-auto max-w-7xl px-5 md:px-8">
+                <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+                    <h2 class="max-w-xl font-display text-5xl leading-[1.02] tracking-tight md:text-6xl">
+                        Empezar es más simple <span class="italic text-sea-300">de lo que pensás.</span>
+                    </h2>
+                    <p class="max-w-sm text-lg text-sea-100">Tres pasos simples para empezar tu terapia.</p>
+                </div>
+
+                <div class="relative mt-16">
+                    <div class="absolute left-0 right-0 top-6 hidden h-px bg-sea-700 md:block" aria-hidden="true"></div>
+                    <ol class="relative grid gap-12 md:grid-cols-3 md:gap-8">
+                        {%for step in steps %}
+                        <li class="relative">
+                            <span
+                                class="relative flex h-12 w-12 items-center justify-center rounded-full bg-sea-300 font-display text-2xl text-sea-900">
+                                {{loop.index}}
+                            </span>
+                            <h3 class="mt-6 text-xl font-semibold">{{step.title}}</h3>
+                            <p class="mt-2 max-w-xs leading-relaxed text-sea-100">{{step.text}}</p>
+                        </li>
+                        {% endfor %}
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <section id="reservar" class="w-full bg-white py-24 lg:py-32">
+            <div class="mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+                <div>
+                    <h2 class="font-display text-5xl leading-[1.02] tracking-tight text-ink md:text-6xl">
+                        Reservá tu <span class="italic text-sea-600">primera sesión.</span>
+                    </h2>
+                    <p class="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
+                        Dejanos tus datos y en el día te contactamos para coordinar horario con el profesional indicado.
+                    </p>
+
+                    <div class="mt-10 space-y-5">
+                        <a href="https://www.instagram.com/psico.enlinea_/" target="_blank" rel="noreferrer"
+                            class="flex items-center gap-4 rounded-2xl border border-sea-100 p-5 transition-colors duration-150 hover:border-sea-300 hover:bg-sea-50">
+                            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-sea-100 text-sea-700">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" />
+                                    <circle cx="12" cy="12" r="4" />
+                                    <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" />
+                                </svg>
+
+                            </span>
+                            <span>
+                                <span class="block font-semibold text-ink"> Seguinos en Instagram</span>
+                                <span class="block text-sm text-ink-muted">@psico.enlinea_</span>
+                            </span>
+                        </a>
+                        <a href="mailto:{{contact_mail}}"
+                            class="flex items-center gap-4 rounded-2xl border border-sea-100 p-5 transition-colors duration-150 hover:border-sea-300 hover:bg-sea-50">
+                            <span
+                                class="flex h-11 w-11 items-center justify-center rounded-xl bg-celeste-100 text-sea-800">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                                </svg>
+
+                            </span>
+                            <span>
+                                <span class="block font-semibold text-ink">Escribinos un mail</span>
+                                <span class="block break-all text-sm text-ink-muted">{{contact_mail}}</span>
+                            </span>
+                        </a>
+                    </div>
+                </div>
+                <div class="rounded-[2rem] bg-mist p-6 sm:p-10">
+                    <form class="grid gap-5 sm:grid-cols-2" id="booking-form" method="post" action="/enviar" novalidate>
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-ink" for="name">Nombre y
+                                apellido</label>
+                            <input
+                                class="w-full rounded-xl border border-sea-200 bg-white px-4 py-3 text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 focus:border-sea-500 focus:outline-none focus:ring-4 focus:ring-sea-100"
+                                id="name" name="name" type="text" placeholder="Tu nombre y apellido"
+                                autocomplete="name">
+                            <p class="mt-1.5 hidden text-sm text-red-700" id="name-error"></p>
+                        </div>
+                        <div class="absolute -left-[9999px]" aria-hidden="true">
+                            <label for="extra_info">No completar este campo</label>
+                            <input id="extra_info" name="extra_info" type="text" tabindex="-1" autocomplete="off">
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-ink" for="email">Email</label>
+                            <input
+                                class="w-full rounded-xl border border-sea-200 bg-white px-4 py-3 text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 focus:border-sea-500 focus:outline-none focus:ring-4 focus:ring-sea-100"
+                                id="email" name="email" type="email" placeholder="Tu correo electrónico"
+                                autocomplete="email">
+                            <p class="mt-1.5 hidden text-sm text-red-700" id="email-error"></p>
+                        </div>
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-ink" for="phone">Número de
+                                teléfono</label>
+                            <div class="flex gap-2">
+                                <div
+                                    class="relative w-[104px] shrink-0 rounded-xl border border-sea-200 bg-white transition-[border-color,box-shadow] duration-150 focus-within:border-sea-500 focus-within:ring-4 focus-within:ring-sea-100">
+                                    <span
+                                        class="pointer-events-none flex h-full items-center justify-between gap-1 px-3.5 py-3 font-medium text-ink"
+                                        aria-hidden="true">
+                                        <span id="dial-display">{{dial_codes[0].code}}</span>
+                                        <svg class="h-4 w-4 text-ink-muted">
+                                            <path d="m6 9 6 6 6-6"></path>
+                                        </svg>
+                                    </span>
+                                    <label class="sr-only" for="dialCode">Codigo de
+                                        país</label>
+                                    <select class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                                        id="dialCode" name="dialCode" autocomplete="tel-country-code">
+                                        {% for code in dial_codes %}
+                                        <option value="{{ code.code }}">{{ code.country }} ({{ code.code }})</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                                <input
+                                    class="min-w-0 flex-1 w-full rounded-xl border border-sea-200 bg-white px-4 py-3 text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 focus:border-sea-500 focus:outline-none focus:ring-4 focus:ring-sea-100"
+                                    id="phone" name="phone" type="tel" placeholder="Tu número de teléfono"
+                                    autocomplete="tel">
+                            </div>
+                            <p class="mt-1.5 hidden text-sm text-red-700" id="phone-error"></p>
+                        </div>
+
+                        <div>
+                            <label class="mb-2 block text-sm font-semibold text-ink" for="country">País de
+                                residencia</label>
+                            <input
+                                class="w-full rounded-xl border border-sea-200 bg-white px-4 py-3 text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 focus:border-sea-500 focus:outline-none focus:ring-4 focus:ring-sea-100"
+                                id="country" name="country" type="text" placeholder="Tu país de residencia"
+                                autocomplete="country-name">
+                            <p class="mt-1.5 hidden text-sm text-red-700" id="country-error"></p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="mb-2 block text-sm font-semibold text-ink" for="therapy">Motivo de
+                                consulta</label>
+                            <select
+                                class="w-full rounded-xl border border-sea-200 bg-white px-4 py-3 text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 focus:border-sea-500 focus:outline-none focus:ring-4 focus:ring-sea-100 invalid:text-ink-muted/70"
+                                required id="therapy" name="therapy" autocomplete="off">
+                                <option class="text-ink" value="" disabled selected>Elegí una opción</option>
+                                {% for therapy in therapy_types %}
+                                <option class="text-ink" value="{{ therapy }}">{{ therapy }}</option>
+                                {% endfor %}
+                            </select>
+                            <p id="therapy-error" class="mt-1.5 hidden text-sm text-red-700"></p>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="mb-2 block text-sm font-semibold text-ink" for="message">Contanos brevemente
+                                qué te pasa
+                                (opcional)</label>
+                            <textarea
+                                class="w-full rounded-xl border border-sea-200 bg-white px-4 py-3 text-ink placeholder:text-ink-muted/70 transition-[border-color,box-shadow] duration-150 focus:border-sea-500 focus:outline-none focus:ring-4 focus:ring-sea-100 resize-none"
+                                id="message" name="message" rows="4"
+                                placeholder="Lo que escribas es confidencial."></textarea>
+                        </div>
+                        <div class="sm:col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                            <p class="text-xs leading-relaxed text-ink-muted sm:max-w-xs">
+                                Tus datos se tratan con total confidencialidad y solo se usan para coordinar tu turno.
+                            </p>
+                            <button id="submit-bt" type="submit"
+                                class="  inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-sea-600 px-7 py-4 font-semibold text-white transition-colors duration-150 hover:bg-sea-700 focus:outline-none focus-visible:ring-4 focus-visible:ring-sea-200 disabled:cursor-not-allowed disabled:bg-sea-500">
+
+                                <svg id="submit-spinner" class="hidden h-4 w-4 animate-spin" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                                </svg>
+                                <span id="submit-label">Solicitar turno</span>
+                            </button>
+                        </div>
+                        <div id="form-error" role="alert"
+                            class="hidden sm:col-span-2 flex items-start gap-3 rounded-xl bg-red-50 p-4 text-sm text-red-800">
+                            <svg class="mt-05 h-4 w-4 shrink-0" viewBox="0 0  24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <line x1="12" x2="12" y1="8" y2="12"></line>
+                                <line x1="12" x2="12.01" y1="16" y2="16"></line>
+                            </svg>
+                            <p>No pudimos enviar tu solicitud. Revisá tu conexión e intentá de nuevo, o escribinos por
+                                mail.</p>
+                        </div>
+                    </form>
+
+                    <div id="booking-success" role="status"
+                        class="hidden min-h-[480px] flex flex-col items-center justify-center text-center">
+                        <span class="flex h-16 w-16 items-center justify-center rounded-full bg-sea-600 text-white">
+                            <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" ,
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5"></path>
+                            </svg>
+                        </span>
+                        <h3 class="mt-6 font-display text-4xl text-ink">¡Gracias, <span id="success-name"></span>!</h3>
+                        <p class="mt-3 max-w-sm text-ink-soft">
+                            Recibimos tu solicitud. Te vamos a escribir a
+                            <strong id="success-email" class="text-ink"></strong>
+                            hoy mismo para coordinar tu primera sesión.
+                        </p>
+                        <button
+                            class="mt-8 rounded-full px-6 py-3 text-sm font-semibold text-sea-700 transition-colors duration-150 hover:bg-sea-100"
+                            id="reset-btn" type="button">Enviar otra solicitud</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="preguntas" class="w-full bg-mist py-24 lg:py-32">
+            <div class="mx-auto grid max-w-7xl gap-12 px-5 md:px-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+                <div>
+                    <h2 class="font-display text-5xl leading-[1.02] tracking-tight text-ink md:text-6xl">Preguntas <span
+                            class="italic text-sea-600">frecuentes</span></h2>
+                    <p class="mt-6 max-w-sm text-lg text-ink-soft">¿Te quedó alguna duda?
+                        <a class="font-semibold text-sea-700 underline decoration-sea-300 underline-offset-4 hover:decoration-sea-600"
+                            href="#reservar">Escribinos</a>.
+                    </p>
+                </div>
+                <div class="border-t border-sea-200">
+                    {% for faq in faqs %}
+                    <div class="border-b border-sea-200">
+                        <h3>
+                            <button
+                                class="flex w-full items-center justify-between gap-6 py-6 text-left text-lg font-semibold text-ink transition-colors duration-150 hover:text-sea-700 focus:outline-none focus-visible:text-sea-700"
+                                type="button" aria-expanded="true" aria-controls="faq-{{ loop.index0 }}">
+                                {{ faq.q }}
+                                <svg class="h-5 w-5 shrink-0 text-sea-600 transition-transform duration-200"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"> ícono +
+                                    <path d="M5 12h14" />
+                                    <path d="M12 5v14" />
+                                </svg>
+                            </button>
+                        </h3>
+                        <div class="overflow-hidden" id="faq-{{ loop.index0 }}">
+                            <p class="max-w-2xl pb-6 leading-relaxed text-ink-soft">{{faq.a}}</p>
+                        </div>
+                    </div>
+                    {%endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="w-full bg-ink text-white">
+        <div class="mx-auto max-w-7xl px-5 py-16 md:px-8">
+            <div class="flex flex-col justify-between gap-10 md:flex-row md:items-start">
+                <div class="max-w-sm">
+                    <span class="flex items-center gap-2.5">
+                        <svg viewBox="0 0 48 48" class="h-12 w-12 shrink-0" aria-hidden="true">
+                            <path
+                                d="M24 43C24 43 3.5 30.5 3.5 16.2C3.5 9.1 8.7 4 15.3 4C19.2 4 22.3 6 24 9.2C25.7 6 28.8 4 32.7 4C39.3 4 44.5 9.1 44.5 16.2C44.5 30.5 24 43 24 43Z"
+                                fill="#72D5D3" />
+                            <text x="15.5" y="35" text-anchor="middle" font-size="33"
+                                font-family="'Times New Roman', Times, Georgia, serif" fill="#0B2A33">
+                                Ψ
+                            </text>
+                        </svg>
+                        <span class="flex flex-col leading-none">
+                            <span class="text-[22px] font-bold tracking-tight text-white">Psico
+                            </span>
+
+                            <span class="mt-1 text-[15px] font-medium tracking-wide text-sea-300">
+                                En Línea
+                            </span>
+                        </span>
+                    </span>
+                    <p class="mt-5 text-sm leading-relaxed text-sea-100/80">Centro psicológico de terapia online.
+                        Profesionales de Argentina acompañando a personas en todo el mundo.</p>
+                </div>
+                <nav aria-label="Pie de página" class="flex flex-wrap gap-x-8 gap-y-3">
+                    {% for link in nav_links %}
+                    <a class="text-sm font-medium text-sea-100 transition-colors duration-150 hover:text-white"
+                        href="{{link.href}}">{{link.label}}</a>
+                    {% endfor %}
+                    <a class="text-sm font-medium text-sea-300 transition-colors duration-150 hover:text-white"
+                        href="#reservar">Reservar</a>
+                    <a class="text-sm font-medium text-sea-100 transition-colors duration-150 hover:text-white"
+                        href="https://www.instagram.com/psico.enlinea_/" target="_blank" rel="noreferrer">Instagram</a>
+                </nav>
+            </div>
+            <div
+                class="mt-14 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-sea-100/70 md:flex-row md:justify-between">
+                <p >© 2026 Psico En Línea. Todos los derechos reservados.</p>
+                <p>Si estás en una situación de emergencia, comunicate al 135 (CABA) o al servicio de emergencias de tu país.
+                </p>
+            </div>
+        </div>
+    </footer>
+    <script src="{{url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>
