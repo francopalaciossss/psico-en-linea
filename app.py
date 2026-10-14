@@ -152,7 +152,7 @@ Mensaje: {mensaje}
     contexto = ssl.create_default_context()
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, contexto=contexto, timeout=15) as conexion:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=contexto, timeout=15) as conexion:
             conexion.login(mail_user, mail_password)
             conexion.send_message(carta)
 
