@@ -1,19 +1,16 @@
 from flask import Flask, render_template, request, jsonify
 import re 
 import os 
+import resend
 from dotenv import load_dotenv
-from email.message import EmailMessage
-import smtplib
-import  ssl
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
 
 #.\tailwindcss.exe -i ./static/css/input.css -o ./static/css/styles.css --watch
 
 load_dotenv()  # Cargar variables de entorno desde el archivo .env
-contact_mail = os.getenv('MAIL_DESTINO')  # Obtener la variable de entorno MAIL_DESTINO
-mail_user = os.getenv('MAIL_USER')  # Obtener la variable de entorno MAIL_USER
-mail_password = os.getenv('MAIL_PASSWORD')  # Obtener la variable de entorno MAIL_PASSWORD
+contact_mail = os.getenv('MAIL_DESTINO')
+resend.api_key = os.environ.get("RESEND_API_KEY")
 
 
 
@@ -141,20 +138,16 @@ Teléfono: {codigo_pais} {telefono}
 Terapia: {terapia}
 Mensaje: {mensaje}
 """
-
-    carta = EmailMessage()
-    carta["Subject"] = "Nueva solicitud de turno - Psico En Línea"
-    carta["From"] = mail_user
-    carta["To"] = contact_mail
-    carta["Reply-To"] = email
-    carta.set_content(email_message)
     
-    contexto = ssl.create_default_context()
 
     try:
-        with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=contexto, timeout=15) as conexion:
-            conexion.login(mail_user, mail_password)
-            conexion.send_message(carta)
+        resend.Emails.send ({
+            "from": "Psico En Línea <onboarding@resend.dev>",
+            "to": [contact_mail],
+            "reply_to": email,
+            "subject": f"Nueva solicitud de turno - {nombre}",
+            "text": email_message
+        })
 
     except Exception as error:
         print("Error al enviar el correo:", error)
